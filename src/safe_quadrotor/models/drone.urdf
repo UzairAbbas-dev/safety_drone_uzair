@@ -1,0 +1,642 @@
+<?xml version="1.0"?>
+<robot name="holybro_x500_pro">
+
+  <material name="carbon_black">
+    <color rgba="0.08 0.08 0.08 1.0"/>
+  </material>
+  <material name="carbon_weave">
+    <color rgba="0.12 0.12 0.14 1.0"/>
+  </material>
+  <material name="neon_orange">
+    <color rgba="1.0 0.45 0.0 1.0"/>
+  </material>
+  <material name="neon_orange_glow">
+    <color rgba="1.0 0.55 0.05 0.85"/>
+  </material>
+  <material name="anodized_silver">
+    <color rgba="0.72 0.72 0.75 1.0"/>
+  </material>
+  <material name="anodized_gold">
+    <color rgba="0.85 0.68 0.15 1.0"/>
+  </material>
+  <material name="prop_red">
+    <color rgba="0.95 0.1 0.15 0.75"/>
+  </material>
+  <material name="prop_white">
+    <color rgba="0.92 0.92 0.92 0.75"/>
+  </material>
+  <material name="motor_dark">
+    <color rgba="0.15 0.15 0.18 1.0"/>
+  </material>
+  <material name="motor_can">
+    <color rgba="0.25 0.25 0.28 1.0"/>
+  </material>
+  <material name="fc_green">
+    <color rgba="0.05 0.55 0.15 1.0"/>
+  </material>
+  <material name="esc_blue">
+    <color rgba="0.1 0.25 0.7 1.0"/>
+  </material>
+  <material name="battery_teal">
+    <color rgba="0.05 0.5 0.45 1.0"/>
+  </material>
+  <material name="battery_label">
+    <color rgba="0.9 0.9 0.1 1.0"/>
+  </material>
+  <material name="rubber_black">
+    <color rgba="0.05 0.05 0.05 1.0"/>
+  </material>
+  <material name="lidar_body">
+    <color rgba="0.18 0.18 0.20 1.0"/>
+  </material>
+  <material name="lidar_lens">
+    <color rgba="0.55 0.82 0.95 0.4"/>
+  </material>
+  <material name="lidar_ring">
+    <color rgba="1.0 0.45 0.0 1.0"/>
+  </material>
+  <material name="leg_grey">
+    <color rgba="0.28 0.28 0.30 1.0"/>
+  </material>
+  <material name="foot_rubber">
+    <color rgba="0.08 0.08 0.08 1.0"/>
+  </material>
+  <material name="wire_red">
+    <color rgba="0.85 0.1 0.1 1.0"/>
+  </material>
+  <material name="wire_black">
+    <color rgba="0.1 0.1 0.1 1.0"/>
+  </material>
+  <material name="white_accent">
+    <color rgba="0.95 0.95 0.95 1.0"/>
+  </material>
+
+  <link name="base_link">
+
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.5"/>
+      <inertia
+        ixx="0.029125" ixy="0.0" ixz="0.0"
+        iyy="0.029125" iyz="0.0"
+        izz="0.055225"/>
+    </inertial>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.06"/></geometry>
+    </collision>
+
+    <visual>
+      <origin xyz="0 0 0.005" rpy="0 0 0.7854"/>
+      <geometry><box size="0.14 0.14 0.008"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0 0 -0.015" rpy="0 0 0.7854"/>
+      <geometry><box size="0.13 0.13 0.006"/></geometry>
+      <material name="carbon_weave"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.055" length="0.035"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0 0 0.019" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.057" length="0.003"/></geometry>
+      <material name="neon_orange"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0 0 -0.019" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.057" length="0.003"/></geometry>
+      <material name="neon_orange"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0 0 0.016" rpy="0 0 0.7854"/>
+      <geometry><box size="0.038 0.038 0.005"/></geometry>
+      <material name="fc_green"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.018 0 0.018" rpy="0 0 0"/>
+      <geometry><box size="0.008 0.022 0.006"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0 0 -0.028" rpy="0 0 0"/>
+      <geometry><box size="0.075 0.034 0.022"/></geometry>
+      <material name="battery_teal"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0 0 -0.017" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.02 0.001"/></geometry>
+      <material name="battery_label"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0 0 -0.025" rpy="0 0 1.5708"/>
+      <geometry><box size="0.08 0.006 0.026"/></geometry>
+      <material name="neon_orange"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.078 0.078 0" rpy="0 0 0.7854"/>
+      <geometry><box size="0.225 0.011 0.011"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+    <visual>
+      <origin xyz="0.078 0.078 0.006" rpy="0 0 0.7854"/>
+      <geometry><box size="0.225 0.011 0.001"/></geometry>
+      <material name="neon_orange"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.078 -0.078 0" rpy="0 0 -0.7854"/>
+      <geometry><box size="0.225 0.011 0.011"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+    <visual>
+      <origin xyz="0.078 -0.078 0.006" rpy="0 0 -0.7854"/>
+      <geometry><box size="0.225 0.011 0.001"/></geometry>
+      <material name="neon_orange"/>
+    </visual>
+
+    <visual>
+      <origin xyz="-0.078 0.078 0" rpy="0 0 2.35619"/>
+      <geometry><box size="0.225 0.011 0.011"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.078 0.078 0.006" rpy="0 0 2.35619"/>
+      <geometry><box size="0.225 0.011 0.001"/></geometry>
+      <material name="neon_orange"/>
+    </visual>
+
+    <visual>
+      <origin xyz="-0.078 -0.078 0" rpy="0 0 -2.35619"/>
+      <geometry><box size="0.225 0.011 0.011"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.078 -0.078 0.006" rpy="0 0 -2.35619"/>
+      <geometry><box size="0.225 0.011 0.001"/></geometry>
+      <material name="neon_orange"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.155 0.155 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.018" length="0.020"/></geometry>
+      <material name="anodized_silver"/>
+    </visual>
+    <visual>
+      <origin xyz="0.155 -0.155 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.018" length="0.020"/></geometry>
+      <material name="anodized_silver"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.155 0.155 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.018" length="0.020"/></geometry>
+      <material name="anodized_silver"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.155 -0.155 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.018" length="0.020"/></geometry>
+      <material name="anodized_silver"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.155 0.155 0.016" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.014" length="0.022"/></geometry>
+      <material name="motor_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.155 0.155 0.026" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0135" length="0.012"/></geometry>
+      <material name="motor_can"/>
+    </visual>
+    <visual>
+      <origin xyz="0.155 0.155 0.033" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.014" length="0.002"/></geometry>
+      <material name="neon_orange"/>
+    </visual>
+    <visual>
+      <origin xyz="0.155 0.155 0.037" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.002" length="0.008"/></geometry>
+      <material name="anodized_silver"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.155 -0.155 0.016" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.014" length="0.022"/></geometry>
+      <material name="motor_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.155 -0.155 0.026" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0135" length="0.012"/></geometry>
+      <material name="motor_can"/>
+    </visual>
+    <visual>
+      <origin xyz="0.155 -0.155 0.033" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.014" length="0.002"/></geometry>
+      <material name="neon_orange"/>
+    </visual>
+    <visual>
+      <origin xyz="0.155 -0.155 0.037" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.002" length="0.008"/></geometry>
+      <material name="anodized_silver"/>
+    </visual>
+
+    <visual>
+      <origin xyz="-0.155 0.155 0.016" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.014" length="0.022"/></geometry>
+      <material name="motor_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.155 0.155 0.026" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0135" length="0.012"/></geometry>
+      <material name="motor_can"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.155 0.155 0.033" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.014" length="0.002"/></geometry>
+      <material name="neon_orange"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.155 0.155 0.037" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.002" length="0.008"/></geometry>
+      <material name="anodized_silver"/>
+    </visual>
+
+    <visual>
+      <origin xyz="-0.155 -0.155 0.016" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.014" length="0.022"/></geometry>
+      <material name="motor_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.155 -0.155 0.026" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0135" length="0.012"/></geometry>
+      <material name="motor_can"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.155 -0.155 0.033" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.014" length="0.002"/></geometry>
+      <material name="neon_orange"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.155 -0.155 0.037" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.002" length="0.008"/></geometry>
+      <material name="anodized_silver"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.155 0.155 0.043" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.127" length="0.003"/></geometry>
+      <material name="prop_red"/>
+    </visual>
+    <visual>
+      <origin xyz="0.155 0.155 0.043" rpy="0 0 1.5708"/>
+      <geometry><box size="0.254 0.018 0.003"/></geometry>
+      <material name="prop_red"/>
+    </visual>
+    <visual>
+      <origin xyz="0.155 0.155 0.044" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.009" length="0.005"/></geometry>
+      <material name="anodized_gold"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.155 -0.155 0.043" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.127" length="0.003"/></geometry>
+      <material name="prop_red"/>
+    </visual>
+    <visual>
+      <origin xyz="0.155 -0.155 0.043" rpy="0 0 1.5708"/>
+      <geometry><box size="0.254 0.018 0.003"/></geometry>
+      <material name="prop_red"/>
+    </visual>
+    <visual>
+      <origin xyz="0.155 -0.155 0.044" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.009" length="0.005"/></geometry>
+      <material name="anodized_gold"/>
+    </visual>
+
+    <visual>
+      <origin xyz="-0.155 0.155 0.043" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.127" length="0.003"/></geometry>
+      <material name="prop_white"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.155 0.155 0.043" rpy="0 0 1.5708"/>
+      <geometry><box size="0.254 0.018 0.003"/></geometry>
+      <material name="prop_white"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.155 0.155 0.044" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.009" length="0.005"/></geometry>
+      <material name="anodized_gold"/>
+    </visual>
+
+    <visual>
+      <origin xyz="-0.155 -0.155 0.043" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.127" length="0.003"/></geometry>
+      <material name="prop_white"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.155 -0.155 0.043" rpy="0 0 1.5708"/>
+      <geometry><box size="0.254 0.018 0.003"/></geometry>
+      <material name="prop_white"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.155 -0.155 0.044" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.009" length="0.005"/></geometry>
+      <material name="anodized_gold"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.138 0.138 -0.004" rpy="0 0 0.7854"/>
+      <geometry><box size="0.028 0.014 0.004"/></geometry>
+      <material name="esc_blue"/>
+    </visual>
+    <visual>
+      <origin xyz="0.138 -0.138 -0.004" rpy="0 0 -0.7854"/>
+      <geometry><box size="0.028 0.014 0.004"/></geometry>
+      <material name="esc_blue"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.138 0.138 -0.004" rpy="0 0 2.35619"/>
+      <geometry><box size="0.028 0.014 0.004"/></geometry>
+      <material name="esc_blue"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.138 -0.138 -0.004" rpy="0 0 -2.35619"/>
+      <geometry><box size="0.028 0.014 0.004"/></geometry>
+      <material name="esc_blue"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.07 0.07 -0.055" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.005" length="0.07"/></geometry>
+      <material name="leg_grey"/>
+    </visual>
+    <visual>
+      <origin xyz="0.07 -0.07 -0.055" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.005" length="0.07"/></geometry>
+      <material name="leg_grey"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.07 0.07 -0.055" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.005" length="0.07"/></geometry>
+      <material name="leg_grey"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.07 -0.07 -0.055" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.005" length="0.07"/></geometry>
+      <material name="leg_grey"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.07 0 -0.09" rpy="0 0 1.5708"/>
+      <geometry><cylinder radius="0.004" length="0.16"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.07 0 -0.09" rpy="0 0 1.5708"/>
+      <geometry><cylinder radius="0.004" length="0.16"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.07 0.08 -0.093" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.007" length="0.006"/></geometry>
+      <material name="foot_rubber"/>
+    </visual>
+    <visual>
+      <origin xyz="0.07 -0.08 -0.093" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.007" length="0.006"/></geometry>
+      <material name="foot_rubber"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.07 0.08 -0.093" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.007" length="0.006"/></geometry>
+      <material name="foot_rubber"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.07 -0.08 -0.093" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.007" length="0.006"/></geometry>
+      <material name="foot_rubber"/>
+    </visual>
+
+    <visual>
+      <origin xyz="-0.02 0 0.028" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.022" length="0.008"/></geometry>
+      <material name="white_accent"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.02 0 0.033" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.018" length="0.003"/></geometry>
+      <material name="anodized_silver"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.02 0 0.020" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.003" length="0.010"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.072 0 0.009" rpy="0 0 0"/>
+      <geometry><box size="0.004 0.012 0.004"/></geometry>
+      <material name="neon_orange"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.072 0 0.009" rpy="0 0 0"/>
+      <geometry><box size="0.004 0.012 0.004"/></geometry>
+      <material name="wire_red"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.025 0 -0.014" rpy="0 0 0"/>
+      <geometry><box size="0.022 0.018 0.008"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.016 0.016 0.010" rpy="0 0 0"/>
+      <geometry><sphere radius="0.004"/></geometry>
+      <material name="rubber_black"/>
+    </visual>
+    <visual>
+      <origin xyz="0.016 -0.016 0.010" rpy="0 0 0"/>
+      <geometry><sphere radius="0.004"/></geometry>
+      <material name="rubber_black"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.016 0.016 0.010" rpy="0 0 0"/>
+      <geometry><sphere radius="0.004"/></geometry>
+      <material name="rubber_black"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.016 -0.016 0.010" rpy="0 0 0"/>
+      <geometry><sphere radius="0.004"/></geometry>
+      <material name="rubber_black"/>
+    </visual>
+
+  </link>
+
+  <link name="lidar_link">
+
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.12"/>
+      <inertia
+        ixx="0.000120" ixy="0.0" ixz="0.0"
+        iyy="0.000120" iyz="0.0"
+        izz="0.000075"/>
+    </inertial>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.038" length="0.042"/></geometry>
+    </collision>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.038" length="0.032"/></geometry>
+      <material name="lidar_body"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0 0 0.017" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.039" length="0.003"/></geometry>
+      <material name="lidar_ring"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.017" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.039" length="0.003"/></geometry>
+      <material name="lidar_ring"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0 0 0.006" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.036" length="0.018"/></geometry>
+      <material name="lidar_lens"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0 0 0.018" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.032" length="0.006"/></geometry>
+      <material name="anodized_silver"/>
+    </visual>
+
+    <visual>
+      <origin xyz="0.034 0 -0.008" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.004" length="0.010"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+
+  </link>
+
+  <link name="camera_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.00001" ixy="0.0" ixz="0.0" iyy="0.00001" iyz="0.0" izz="0.00001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.01" length="0.02"/></geometry>
+      <material name="carbon_black"/>
+    </visual>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0 0 0.048" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.12 0 0.02" rpy="0 0.1 0"/> 
+  </joint>
+
+  <gazebo reference="base_link">
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+
+  <gazebo reference="lidar_link">
+    <material>Gazebo/Black</material>
+    <sensor name="gpu_lidar" type="gpu_lidar">
+      <pose>0 0 0 0 0 0</pose>
+      <topic>/scan</topic>
+      <update_rate>20</update_rate>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.141592653589793</min_angle>
+            <max_angle>3.141592653589793</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.15</min>
+          <max>15.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </ray>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="camera_link">
+    <sensor name="fpv_camera" type="camera">
+      <pose>0 0 0 0 0 0</pose>
+      <topic>/fpv_camera/image</topic>
+      <update_rate>30</update_rate>
+      <camera>
+        <horizontal_fov>1.8</horizontal_fov> <image>
+          <width>800</width>
+          <height>600</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.05</near>
+          <far>150</far>
+        </clip>
+      </camera>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+    </sensor>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="gz-sim-velocity-control-system"
+            name="gz::sim::systems::VelocityControl">
+      <link_name>base_link</link_name>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="gz-sim-odometry-publisher-system"
+            name="gz::sim::systems::OdometryPublisher">
+      <odom_topic>/model/simple_drone/odometry</odom_topic>
+      <dimensions>3</dimensions>
+    </plugin>
+  </gazebo>
+
+</robot>
