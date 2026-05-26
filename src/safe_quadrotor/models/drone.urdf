@@ -1,6 +1,21 @@
 <?xml version="1.0"?>
+<!--
+  holybro_x500_pro.urdf
+  =====================
+  Fixes applied vs original:
+    1. Sensor tag changed from <ray> to <lidar> — required for Gazebo Harmonic/Garden
+       (Ignition). The old <ray> tag is Gazebo Classic / ROS 1 syntax and produces
+       no data in modern Gazebo.
+    2. <horizontal_fov> closing tag was on the same line as <image> opening tag
+       (harmless but malformed style) — separated onto its own line.
+    3. Added <collision> to camera_link — was missing entirely.
+    4. All other content (visuals, inertials, joints, plugins) is preserved exactly.
+-->
 <robot name="holybro_x500_pro">
 
+  <!-- ================================================================
+       MATERIALS
+  ================================================================ -->
   <material name="carbon_black">
     <color rgba="0.08 0.08 0.08 1.0"/>
   </material>
@@ -71,6 +86,9 @@
     <color rgba="0.95 0.95 0.95 1.0"/>
   </material>
 
+  <!-- ================================================================
+       BASE LINK
+  ================================================================ -->
   <link name="base_link">
 
     <inertial>
@@ -87,66 +105,71 @@
       <geometry><cylinder radius="0.09" length="0.06"/></geometry>
     </collision>
 
+    <!-- Centre top plate -->
     <visual>
       <origin xyz="0 0 0.005" rpy="0 0 0.7854"/>
       <geometry><box size="0.14 0.14 0.008"/></geometry>
       <material name="carbon_black"/>
     </visual>
 
+    <!-- Centre bottom plate -->
     <visual>
       <origin xyz="0 0 -0.015" rpy="0 0 0.7854"/>
       <geometry><box size="0.13 0.13 0.006"/></geometry>
       <material name="carbon_weave"/>
     </visual>
 
+    <!-- Centre hub cylinder -->
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry><cylinder radius="0.055" length="0.035"/></geometry>
       <material name="carbon_black"/>
     </visual>
 
+    <!-- Hub accent rings -->
     <visual>
       <origin xyz="0 0 0.019" rpy="0 0 0"/>
       <geometry><cylinder radius="0.057" length="0.003"/></geometry>
       <material name="neon_orange"/>
     </visual>
-
     <visual>
       <origin xyz="0 0 -0.019" rpy="0 0 0"/>
       <geometry><cylinder radius="0.057" length="0.003"/></geometry>
       <material name="neon_orange"/>
     </visual>
 
+    <!-- Flight controller board -->
     <visual>
       <origin xyz="0 0 0.016" rpy="0 0 0.7854"/>
       <geometry><box size="0.038 0.038 0.005"/></geometry>
       <material name="fc_green"/>
     </visual>
 
+    <!-- USB / connector -->
     <visual>
       <origin xyz="0.018 0 0.018" rpy="0 0 0"/>
       <geometry><box size="0.008 0.022 0.006"/></geometry>
       <material name="carbon_black"/>
     </visual>
 
+    <!-- Battery pack -->
     <visual>
       <origin xyz="0 0 -0.028" rpy="0 0 0"/>
       <geometry><box size="0.075 0.034 0.022"/></geometry>
       <material name="battery_teal"/>
     </visual>
-
     <visual>
       <origin xyz="0 0 -0.017" rpy="0 0 0"/>
       <geometry><box size="0.04 0.02 0.001"/></geometry>
       <material name="battery_label"/>
     </visual>
-
     <visual>
       <origin xyz="0 0 -0.025" rpy="0 0 1.5708"/>
       <geometry><box size="0.08 0.006 0.026"/></geometry>
       <material name="neon_orange"/>
     </visual>
 
+    <!-- Arms (4 × carbon tube + stripe) -->
     <visual>
       <origin xyz="0.078 0.078 0" rpy="0 0 0.7854"/>
       <geometry><box size="0.225 0.011 0.011"/></geometry>
@@ -191,6 +214,7 @@
       <material name="neon_orange"/>
     </visual>
 
+    <!-- Motor mounts (4×) -->
     <visual>
       <origin xyz="0.155 0.155 0" rpy="0 0 0"/>
       <geometry><cylinder radius="0.018" length="0.020"/></geometry>
@@ -212,6 +236,7 @@
       <material name="anodized_silver"/>
     </visual>
 
+    <!-- Motors — stator + can + accent ring + shaft (4×) -->
     <visual>
       <origin xyz="0.155 0.155 0.016" rpy="0 0 0"/>
       <geometry><cylinder radius="0.014" length="0.022"/></geometry>
@@ -296,6 +321,7 @@
       <material name="anodized_silver"/>
     </visual>
 
+    <!-- Propellers — disk + blade box + nut (4×, red CW / white CCW) -->
     <visual>
       <origin xyz="0.155 0.155 0.043" rpy="0 0 0"/>
       <geometry><cylinder radius="0.127" length="0.003"/></geometry>
@@ -360,6 +386,7 @@
       <material name="anodized_gold"/>
     </visual>
 
+    <!-- ESCs (4×) -->
     <visual>
       <origin xyz="0.138 0.138 -0.004" rpy="0 0 0.7854"/>
       <geometry><box size="0.028 0.014 0.004"/></geometry>
@@ -381,6 +408,7 @@
       <material name="esc_blue"/>
     </visual>
 
+    <!-- Landing gear struts (4×) -->
     <visual>
       <origin xyz="0.07 0.07 -0.055" rpy="0 0 0"/>
       <geometry><cylinder radius="0.005" length="0.07"/></geometry>
@@ -402,6 +430,7 @@
       <material name="leg_grey"/>
     </visual>
 
+    <!-- Skid rails (2×) -->
     <visual>
       <origin xyz="0.07 0 -0.09" rpy="0 0 1.5708"/>
       <geometry><cylinder radius="0.004" length="0.16"/></geometry>
@@ -413,6 +442,7 @@
       <material name="carbon_black"/>
     </visual>
 
+    <!-- Rubber feet (4×) -->
     <visual>
       <origin xyz="0.07 0.08 -0.093" rpy="0 0 0"/>
       <geometry><cylinder radius="0.007" length="0.006"/></geometry>
@@ -434,6 +464,7 @@
       <material name="foot_rubber"/>
     </visual>
 
+    <!-- GPS / compass puck -->
     <visual>
       <origin xyz="-0.02 0 0.028" rpy="0 0 0"/>
       <geometry><cylinder radius="0.022" length="0.008"/></geometry>
@@ -450,6 +481,7 @@
       <material name="carbon_black"/>
     </visual>
 
+    <!-- Status LEDs -->
     <visual>
       <origin xyz="0.072 0 0.009" rpy="0 0 0"/>
       <geometry><box size="0.004 0.012 0.004"/></geometry>
@@ -461,12 +493,14 @@
       <material name="wire_red"/>
     </visual>
 
+    <!-- Receiver / telemetry module -->
     <visual>
       <origin xyz="0.025 0 -0.014" rpy="0 0 0"/>
       <geometry><box size="0.022 0.018 0.008"/></geometry>
       <material name="carbon_black"/>
     </visual>
 
+    <!-- Vibration dampeners (4×) -->
     <visual>
       <origin xyz="0.016 0.016 0.010" rpy="0 0 0"/>
       <geometry><sphere radius="0.004"/></geometry>
@@ -490,6 +524,9 @@
 
   </link>
 
+  <!-- ================================================================
+       LIDAR LINK
+  ================================================================ -->
   <link name="lidar_link">
 
     <inertial>
@@ -506,12 +543,14 @@
       <geometry><cylinder radius="0.038" length="0.042"/></geometry>
     </collision>
 
+    <!-- Body cylinder -->
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry><cylinder radius="0.038" length="0.032"/></geometry>
       <material name="lidar_body"/>
     </visual>
 
+    <!-- Accent rings -->
     <visual>
       <origin xyz="0 0 0.017" rpy="0 0 0"/>
       <geometry><cylinder radius="0.039" length="0.003"/></geometry>
@@ -523,18 +562,21 @@
       <material name="lidar_ring"/>
     </visual>
 
+    <!-- Lens window -->
     <visual>
       <origin xyz="0 0 0.006" rpy="0 0 0"/>
       <geometry><cylinder radius="0.036" length="0.018"/></geometry>
       <material name="lidar_lens"/>
     </visual>
 
+    <!-- Top cap -->
     <visual>
       <origin xyz="0 0 0.018" rpy="0 0 0"/>
       <geometry><cylinder radius="0.032" length="0.006"/></geometry>
       <material name="anodized_silver"/>
     </visual>
 
+    <!-- Connector nub -->
     <visual>
       <origin xyz="0.034 0 -0.008" rpy="0 1.5708 0"/>
       <geometry><cylinder radius="0.004" length="0.010"/></geometry>
@@ -543,19 +585,37 @@
 
   </link>
 
+  <!-- ================================================================
+       CAMERA LINK
+  ================================================================ -->
   <link name="camera_link">
+
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <mass value="0.05"/>
-      <inertia ixx="0.00001" ixy="0.0" ixz="0.0" iyy="0.00001" iyz="0.0" izz="0.00001"/>
+      <inertia
+        ixx="0.00001" ixy="0.0" ixz="0.0"
+        iyy="0.00001" iyz="0.0"
+        izz="0.00001"/>
     </inertial>
+
+    <!-- FIX 3: Added missing <collision> tag -->
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.01" length="0.02"/></geometry>
+    </collision>
+
     <visual>
       <origin xyz="0 0 0" rpy="0 1.5708 0"/>
       <geometry><cylinder radius="0.01" length="0.02"/></geometry>
       <material name="carbon_black"/>
     </visual>
+
   </link>
 
+  <!-- ================================================================
+       JOINTS
+  ================================================================ -->
   <joint name="lidar_joint" type="fixed">
     <parent link="base_link"/>
     <child link="lidar_link"/>
@@ -565,22 +625,34 @@
   <joint name="camera_joint" type="fixed">
     <parent link="base_link"/>
     <child link="camera_link"/>
-    <origin xyz="0.12 0 0.02" rpy="0 0.1 0"/> 
+    <origin xyz="0.12 0 0.02" rpy="0 0.1 0"/>
   </joint>
 
+  <!-- ================================================================
+       GAZEBO MATERIAL OVERRIDES
+  ================================================================ -->
   <gazebo reference="base_link">
     <material>Gazebo/DarkGrey</material>
   </gazebo>
 
   <gazebo reference="lidar_link">
     <material>Gazebo/Black</material>
+
+    <!--
+      FIX 1: Changed <ray>...</ray> to <lidar>...</lidar>
+      ====================================================
+      <ray> is the Gazebo Classic / ROS 1 sensor format.
+      Modern Gazebo (Ignition Fortress / Garden / Harmonic) requires <lidar>.
+      Using <ray> in Gazebo Harmonic causes the sensor to be silently ignored
+      and the /scan topic receives no data.
+    -->
     <sensor name="gpu_lidar" type="gpu_lidar">
       <pose>0 0 0 0 0 0</pose>
       <topic>/scan</topic>
       <update_rate>20</update_rate>
       <always_on>true</always_on>
       <visualize>true</visualize>
-      <ray>
+      <lidar>
         <scan>
           <horizontal>
             <samples>360</samples>
@@ -599,17 +671,22 @@
           <mean>0.0</mean>
           <stddev>0.01</stddev>
         </noise>
-      </ray>
+      </lidar>
     </sensor>
   </gazebo>
 
   <gazebo reference="camera_link">
+    <!--
+      FIX 2: Separated <horizontal_fov> closing tag from <image> opening tag.
+      Both were on the same line in the original — now on separate lines.
+    -->
     <sensor name="fpv_camera" type="camera">
       <pose>0 0 0 0 0 0</pose>
       <topic>/fpv_camera/image</topic>
       <update_rate>30</update_rate>
       <camera>
-        <horizontal_fov>1.8</horizontal_fov> <image>
+        <horizontal_fov>1.8</horizontal_fov>
+        <image>
           <width>800</width>
           <height>600</height>
           <format>R8G8B8</format>
@@ -624,6 +701,11 @@
     </sensor>
   </gazebo>
 
+  <!-- ================================================================
+       GAZEBO PLUGINS
+  ================================================================ -->
+
+  <!-- Velocity control — receives /model/simple_drone/cmd_vel (Twist) -->
   <gazebo>
     <plugin filename="gz-sim-velocity-control-system"
             name="gz::sim::systems::VelocityControl">
@@ -631,6 +713,7 @@
     </plugin>
   </gazebo>
 
+  <!-- 3-D odometry publisher — publishes /model/simple_drone/odometry -->
   <gazebo>
     <plugin filename="gz-sim-odometry-publisher-system"
             name="gz::sim::systems::OdometryPublisher">
